@@ -1034,6 +1034,56 @@
       margin: 14px 0;
       font-weight: 800;
     }
+
+    .score-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .floating-update-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: calc(100vw - 24px);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .floating-update-bar .btn {
+      white-space: nowrap;
+      border-radius: 999px;
+    }
+
+    .update-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: var(--court-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(21, 128, 61, 0.35);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -1093,7 +1143,7 @@
           🏅 Kết Quả Chung Cuộc
           <span id="podium-status" class="badge badge-yellow">Chưa có kết quả</span>
         </div>
-        <span class="note-text" id="podium-hint">Nhập tỉ số các trận đấu để tự động cập nhật thứ hạng.</span>
+        <span class="note-text" id="podium-hint">Nhập tỉ số các trận đấu rồi bấm «Cập nhật kết quả» để tính thứ hạng.</span>
       </div>
       <div class="podium-grid" id="podium-grid"></div>
     </section>
@@ -1146,6 +1196,10 @@
           <span class="badge badge-blue" id="rr-progress">0 / 15 trận</span>
         </div>
         <div class="rounds-grid" id="rr-rounds-grid"></div>
+        <div class="score-actions-bar no-print">
+          <span class="note-text">Nhập đầy đủ tỉ số các trận rồi bấm nút để cập nhật bảng xếp hạng.</span>
+          <button class="btn btn-primary" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+        </div>
       </div>
     </section>
 
@@ -1158,6 +1212,10 @@
         </div>
         <div id="group-balance-warning" class="warning-box hidden"></div>
         <div class="groups-two-col" id="groups-container"></div>
+        <div class="score-actions-bar no-print">
+          <span class="note-text">Nhập xong tỉ số vòng bảng rồi bấm cập nhật để xếp cặp Bán Kết.</span>
+          <button class="btn btn-primary" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+        </div>
       </div>
 
       <div class="card">
@@ -1166,9 +1224,19 @@
           <span class="note-text">Đội thắng Bán Kết vào Chung Kết; đội thua tranh Hạng 3</span>
         </div>
         <div class="bracket-wrap" id="knockout-bracket"></div>
+        <div class="score-actions-bar no-print">
+          <span class="note-text">Nhập xong tỉ số Bán Kết / Chung Kết rồi bấm cập nhật kết quả.</span>
+          <button class="btn btn-primary" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+        </div>
       </div>
     </section>
   </main>
+
+  <div id="floating-update-bar" class="floating-update-bar no-print hidden">
+    <span>Có tỉ số mới chưa cập nhật</span>
+    <button class="btn btn-primary btn-sm" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+  </div>
+  <div id="update-toast" class="update-toast no-print hidden">✅ Đã cập nhật kết quả!</div>
 
   <script>
     const STORAGE_KEY = 'pickleball_6_teams_v1';
@@ -1367,13 +1435,38 @@
       });
     }
 
-    // Round-Robin Score Handler
+    let hasPendingScoreChanges = false;
+    let toastTimer = null;
+
+    function setPendingScoreChanges(pending) {
+      hasPendingScoreChanges = pending;
+      const bar = document.getElementById('floating-update-bar');
+      if (bar) bar.classList.toggle('hidden', !pending);
+    }
+
+    function showUpdateToast() {
+      const toast = document.getElementById('update-toast');
+      if (!toast) return;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function commitScoreUpdates() {
+      setPendingScoreChanges(false);
+      saveState();
+      renderAll();
+      showUpdateToast();
+    }
+
+    // Round-Robin Score Handler (save only; re-render on button click to avoid mobile focus loss)
     function updateRRScore(key, side, value) {
       if (!state.rrScores[key]) state.rrScores[key] = { a: '', b: '' };
       state.rrScores[key][side] = value;
       saveState();
-      renderRoundRobin();
-      renderPodium();
+      setPendingScoreChanges(true);
     }
 
     // Group Score Handler
@@ -1381,8 +1474,7 @@
       if (!state.groupScores[key]) state.groupScores[key] = { a: '', b: '' };
       state.groupScores[key][side] = value;
       saveState();
-      renderGroupsAndBracket();
-      renderPodium();
+      setPendingScoreChanges(true);
     }
 
     // Knockout Score Handler
@@ -1390,8 +1482,7 @@
       if (!state.koScores[matchKey]) state.koScores[matchKey] = { a: '', b: '' };
       state.koScores[matchKey][side] = value;
       saveState();
-      renderBracketOnly();
-      renderPodium();
+      setPendingScoreChanges(true);
     }
 
     // Render Teams
@@ -2075,6 +2166,7 @@
         state.koScores.final = randMatch();
         state.koScores.third = randMatch();
       }
+      setPendingScoreChanges(false);
       saveState();
       renderAll();
     }
@@ -2089,6 +2181,7 @@
         final: { a: '', b: '' },
         third: { a: '', b: '' }
       };
+      setPendingScoreChanges(false);
       saveState();
       renderAll();
     }
@@ -2096,6 +2189,7 @@
     function resetAll() {
       if (!confirm('Đặt lại toàn bộ tên đội, thành viên và điểm số về mặc định?')) return;
       state = createDefaultState();
+      setPendingScoreChanges(false);
       saveState();
       renderAll();
     }

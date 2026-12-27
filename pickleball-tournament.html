@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ Đồ Thi Đấu Pickleball — 6 Đội</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --court: #15803d;
+      --court-dark: #166534;
+      --court-light: #dcfce7;
+      --ball: #eab308;
+      --ball-bright: #facc15;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --danger: #dc2626;
+      --gold: #f59e0b;
+      --silver: #94a3b8;
+      --bronze: #d97706;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--court-dark) 0%, var(--court) 65%, #0d9488 100%);
+      color: #fff;
+      padding: 24px 20px;
+      box-shadow: 0 4px 16px rgba(21, 128, 61, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ball-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, var(--ball));
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .title-wrap h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .title-wrap p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary {
+      background: var(--court);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--court-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--court);
+      color: var(--court);
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background: #fef2f2;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-btn {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .mode-btn.active {
+      background: var(--court);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+    }
+
+    .mode-btn .mode-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .mode-btn .mode-desc {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: var(--court-light);
+      color: var(--court-dark);
+    }
+
+    .badge-blue {
+      background: var(--accent-light);
+      color: #0369a1;
+    }
+
+    .badge-yellow {
+      background: #fef9c3;
+      color: #a16207;
+    }
+
+    /* Teams Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .team-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .team-card:focus-within {
+      border-color: var(--court);
+    }
+
+    .team-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--court);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .team-name-input {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .team-name-input:focus {
+      outline: none;
+      border-color: var(--court);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+    }
+
+    .group-select {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .members-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .member-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .member-remove:hover {
+      color: var(--danger);
+    }
+
+    .member-empty {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .add-member-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .add-member-input {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .add-member-input:focus {
+      outline: none;
+      border-color: var(--court);
+    }
+
+    /* Podium */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+
+    .podium-card {
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .podium-card.first {
+      order: 2;
+      background: linear-gradient(180deg, #fefce8 0%, #fef3c7 100%);
+      border-color: var(--gold);
+      padding-top: 26px;
+      padding-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.18);
+    }
+
+    .podium-card.second {
+      order: 1;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border-color: var(--silver);
+    }
+
+    .podium-card.third {
+      order: 3;
+      background: linear-gradient(180deg, #fffbeb 0%, #fed7aa 100%);
+      border-color: var(--bronze);
+    }
+
+    .podium-medal {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .podium-rank {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .podium-team {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .podium-members {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Standings Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td.team-col, th.team-col {
+      text-align: left;
+    }
+
+    .rank-pill {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    tr.rank-1 .rank-pill { background: #fef08a; border-color: var(--gold); color: #854d0e; }
+    tr.rank-2 .rank-pill { background: #e2e8f0; border-color: var(--silver); color: #334155; }
+    tr.rank-3 .rank-pill { background: #fed7aa; border-color: var(--bronze); color: #9a3412; }
+    tr.qualify { background: #f0fdf4; }
+
+    .team-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Match Cards */
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .round-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .round-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--court-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .match-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .match-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .match-team {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .match-team.right {
+      text-align: right;
+    }
+
+    .match-team-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .match-team.winner .match-team-name {
+      color: var(--court-dark);
+    }
+
+    .match-team.loser .match-team-name {
+      color: var(--text-muted);
+    }
+
+    .match-team-members {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-pair {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .score-input {
+      width: 46px;
+      padding: 5px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--court);
+      background: #fff;
+    }
+
+    .score-sep {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Group Stage + Bracket */
+    .groups-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .group-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bracket-wrap {
+      overflow-x: auto;
+      padding: 12px 4px;
+    }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0;
+      min-width: 720px;
+      align-items: center;
+    }
+
+    .bracket-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .bracket-col-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--court-dark);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .bracket-connectors {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      height: 100%;
+      padding: 36px 0;
+    }
+
+    .connector-svg {
+      width: 100%;
+      height: 190px;
+      display: block;
+    }
+
+    .knockout-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .knockout-card.final-card {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #fff 0%, #fefce8 100%);
+    }
+
+    .knockout-card.third-card {
+      border-color: var(--bronze);
+      background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+    }
+
+    .ko-team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .ko-team-row + .ko-team-row {
+      margin-top: 6px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .ko-team-row.winner {
+      background: var(--court-light);
+    }
+
+    .ko-team-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ko-team-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .ko-team-members {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .note-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .groups-two-col {
+        grid-template-columns: 1fr;
+      }
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+      .podium-card.first,
+      .podium-card.second,
+      .podium-card.third {
+        order: initial;
+      }
+      .mode-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .header-actions, .add-member-row, .member-remove, .mode-bar, .no-print { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+
+    /* Diagram View */
+    .btn-diagram {
+      background: var(--ball-bright);
+      color: #0f172a;
+      border-color: #fde047;
+      font-weight: 700;
+    }
+
+    .btn-diagram:hover {
+      background: #fde047;
+    }
+
+    .btn-diagram.active {
+      background: #fff;
+      color: var(--court-dark);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+    }
+
+    .diagram-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .diagram-switch button {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .diagram-switch button.active {
+      background: var(--court);
+      color: #fff;
+    }
+
+    .diagram-canvas {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .diagram-heading {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .diagram-heading h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--court-dark);
+    }
+
+    .diagram-heading p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Full Knockout Flowchart */
+    .full-bracket {
+      display: grid;
+      grid-template-columns: 270px 44px 240px 44px 240px 44px 220px;
+      align-items: center;
+      min-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .fb-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .fb-col-header {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--court-dark);
+      background: var(--court-light);
+      padding: 5px 10px;
+      border-radius: 999px;
+      align-self: center;
+    }
+
+    .fb-node {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fb-node.final {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #fff 0%, #fefce8 100%);
+    }
+
+    .fb-node.third {
+      border-color: var(--bronze);
+      background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+    }
+
+    .fb-node-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .fb-team-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .fb-team-line.win {
+      background: var(--court-light);
+      border-color: #86efac;
+      font-weight: 700;
+    }
+
+    .fb-team-line.qual {
+      border-left: 3px solid var(--court);
+    }
+
+    .fb-score {
+      font-weight: 800;
+      color: var(--text);
+      min-width: 22px;
+      text-align: right;
+    }
+
+    .fb-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .fb-mini-matches {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .fb-mini-match {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .fb-connector svg {
+      width: 44px;
+      height: 240px;
+      display: block;
+    }
+
+    .fb-podium-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fb-rank-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-rank-card.r1 { background: #fefce8; border-color: var(--gold); }
+    .fb-rank-card.r2 { background: #f8fafc; border-color: var(--silver); }
+    .fb-rank-card.r3 { background: #fff7ed; border-color: var(--bronze); }
+
+    /* Round-Robin Flowchart */
+    .rr-diagram-rounds {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(190px, 1fr));
+      gap: 12px;
+      min-width: 980px;
+    }
+
+    .rr-diag-col {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rr-diag-match {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rr-flow-arrow {
+      text-align: center;
+      font-size: 1.5rem;
+      color: var(--court);
+      margin: 14px 0;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="ball-icon">🏓</div>
+        <div class="title-wrap">
+          <h1>Giải Đấu Pickleball — 6 Đội</h1>
+          <p>Quản lý thành viên, nhập tỉ số &amp; tự động xếp hạng Nhất • Nhì • Ba</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-diagram" class="btn btn-diagram" onclick="toggleDiagramView()">🗺️ Sơ đồ thi đấu</button>
+        <button class="btn btn-ghost" onclick="fillDemoScores()">🎲 Nhập điểm mẫu</button>
+        <button class="btn btn-ghost" onclick="resetScores()">🔄 Xóa tất cả điểm</button>
+        <button class="btn btn-ghost" onclick="window.print()">🖨️ In sơ đồ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dedicated Diagram View -->
+  <section id="diagram-view" class="container hidden">
+    <div class="diagram-toolbar no-print">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="toggleDiagramView(false)">← Quay lại nhập liệu</button>
+        <strong style="font-size:1rem;">🗺️ Chế độ Xem Sơ Đồ Thi Đấu</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="diagram-switch">
+          <button id="diag-tab-rr" onclick="setMode('roundrobin')">📊 Kiểu 1: Đấu Vòng</button>
+          <button id="diag-tab-groups" onclick="setMode('groups')">🏆 Kiểu 2: 2 Bảng Đấu Loại</button>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ In sơ đồ</button>
+      </div>
+    </div>
+    <div class="diagram-canvas" id="diagram-canvas"></div>
+  </section>
+
+  <main id="main-editor" class="container">
+    <!-- Mode Switcher -->
+    <section class="mode-bar" aria-label="Chọn kiểu sơ đồ thi đấu">
+      <button id="tab-roundrobin" class="mode-btn active" onclick="setMode('roundrobin')">
+        <span class="mode-title">📊 Kiểu 1: Đấu Vòng Tính Điểm (Round-Robin)</span>
+        <span class="mode-desc">6 đội đấu vòng tròn 1 lượt (5 vòng • 15 trận) — Tính điểm xếp hạng Nhất, Nhì, Ba</span>
+      </button>
+      <button id="tab-groups" class="mode-btn" onclick="setMode('groups')">
+        <span class="mode-title">🏆 Kiểu 2: Chia 2 Bảng Đấu Loại</span>
+        <span class="mode-desc">Bảng A (3 đội) &amp; Bảng B (3 đội) → Bán kết → Chung kết &amp; Tranh hạng 3</span>
+      </button>
+    </section>
+
+    <!-- Podium Results -->
+    <section class="card" id="podium-section">
+      <div class="card-header">
+        <div class="card-title">
+          🏅 Kết Quả Chung Cuộc
+          <span id="podium-status" class="badge badge-yellow">Chưa có kết quả</span>
+        </div>
+        <span class="note-text" id="podium-hint">Nhập tỉ số các trận đấu để tự động cập nhật thứ hạng.</span>
+      </div>
+      <div class="podium-grid" id="podium-grid"></div>
+    </section>
+
+    <!-- Teams & Members -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          👥 Danh Sách 6 Đội &amp; Thành Viên
+          <span class="badge badge-green">6 đội</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <button id="btn-random-groups" class="btn btn-outline btn-sm hidden" onclick="randomizeGroups()">🔀 Bốc thăm chia 2 bảng</button>
+          <button class="btn btn-danger-outline btn-sm" onclick="resetAll()">⚠️ Đặt lại mặc định</button>
+        </div>
+      </div>
+      <div class="teams-grid" id="teams-grid"></div>
+    </section>
+
+    <!-- Format 1: Round Robin -->
+    <section id="view-roundrobin" class="container" style="margin:0; padding:0;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Bảng Xếp Hạng Vòng Tròn</div>
+          <span class="note-text">Thắng: +2 điểm • Thua: 0 điểm • Xếp hạng theo: Điểm → Hiệu số → Điểm ghi</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th class="team-col">Đội &amp; Thành viên</th>
+                <th>Đã đấu</th>
+                <th>Thắng</th>
+                <th>Thua</th>
+                <th>Điểm ghi</th>
+                <th>Điểm mất</th>
+                <th>Hiệu số</th>
+                <th>Điểm</th>
+              </tr>
+            </thead>
+            <tbody id="rr-standings-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📅 Lịch Thi Đấu 5 Vòng (15 Trận)</div>
+          <span class="badge badge-blue" id="rr-progress">0 / 15 trận</span>
+        </div>
+        <div class="rounds-grid" id="rr-rounds-grid"></div>
+      </div>
+    </section>
+
+    <!-- Format 2: 2 Groups + Knockout -->
+    <section id="view-groups" class="container hidden" style="margin:0; padding:0;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏟️ Vòng Bảng (Bảng A &amp; Bảng B)</div>
+          <span class="note-text">Mỗi bảng 3 đội đấu vòng tròn • Top 2 mỗi bảng vào Bán Kết</span>
+        </div>
+        <div id="group-balance-warning" class="warning-box hidden"></div>
+        <div class="groups-two-col" id="groups-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏆 Sơ Đồ Vòng Loại Trực Tiếp (Bán Kết → Chung Kết &amp; Hạng 3)</div>
+          <span class="note-text">Đội thắng Bán Kết vào Chung Kết; đội thua tranh Hạng 3</span>
+        </div>
+        <div class="bracket-wrap" id="knockout-bracket"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'pickleball_6_teams_v1';
+
+    // 5-round Berger schedule for 6 teams (indices 0..5)
+    const RR_SCHEDULE = [
+      { round: 1, matches: [[0, 5], [1, 4], [2, 3]] },
+      { round: 2, matches: [[0, 4], [5, 3], [1, 2]] },
+      { round: 3, matches: [[0, 3], [4, 2], [5, 1]] },
+      { round: 4, matches: [[0, 2], [3, 1], [4, 5]] },
+      { round: 5, matches: [[0, 1], [2, 5], [3, 4]] }
+    ];
+
+    function createDefaultState() {
+      return {
+        mode: 'roundrobin', // 'roundrobin' | 'groups'
+        teams: [
+          { id: 0, name: 'Đội 1', members: ['Thành viên 1A', 'Thành viên 1B'], group: 'A' },
+          { id: 1, name: 'Đội 2', members: ['Thành viên 2A', 'Thành viên 2B'], group: 'A' },
+          { id: 2, name: 'Đội 3', members: ['Thành viên 3A', 'Thành viên 3B'], group: 'A' },
+          { id: 3, name: 'Đội 4', members: ['Thành viên 4A', 'Thành viên 4B'], group: 'B' },
+          { id: 4, name: 'Đội 5', members: ['Thành viên 5A', 'Thành viên 5B'], group: 'B' },
+          { id: 5, name: 'Đội 6', members: ['Thành viên 6A', 'Thành viên 6B'], group: 'B' }
+        ],
+        rrScores: {},     // key: "r1-0" -> { a: '', b: '' }
+        groupScores: {},  // key: "A-0" -> { a: '', b: '' }
+        koScores: {
+          sf1: { a: '', b: '' },
+          sf2: { a: '', b: '' },
+          final: { a: '', b: '' },
+          third: { a: '', b: '' }
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.teams || parsed.teams.length !== 6) return createDefaultState();
+        return { ...createDefaultState(), ...parsed };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseScore(val) {
+      if (val === '' || val === null || val === undefined) return null;
+      const n = Number(val);
+      return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+    }
+
+    function getTeamMembersText(team) {
+      return team.members && team.members.length > 0
+        ? team.members.join(' • ')
+        : 'Chưa có thành viên';
+    }
+
+    // Mode switching
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      renderAll();
+    }
+
+    // Team & Member management
+    function updateTeamName(teamId, name) {
+      state.teams[teamId].name = name.trim() || `Đội ${teamId + 1}`;
+      saveState();
+      renderMatchesAndResults();
+    }
+
+    function updateTeamGroup(teamId, group) {
+      state.teams[teamId].group = group;
+      // Clear group & knockout scores when group composition changes
+      state.groupScores = {};
+      state.koScores = {
+        sf1: { a: '', b: '' },
+        sf2: { a: '', b: '' },
+        final: { a: '', b: '' },
+        third: { a: '', b: '' }
+      };
+      saveState();
+      renderAll();
+    }
+
+    function addMember(teamId) {
+      const input = document.getElementById(`member-input-${teamId}`);
+      if (!input) return;
+      const name = input.value.trim();
+      if (!name) return;
+      state.teams[teamId].members.push(name);
+      input.value = '';
+      saveState();
+      renderTeams();
+      renderMatchesAndResults();
+    }
+
+    function removeMember(teamId, idx) {
+      state.teams[teamId].members.splice(idx, 1);
+      saveState();
+      renderTeams();
+      renderMatchesAndResults();
+    }
+
+    function randomizeGroups() {
+      const indices = [0, 1, 2, 3, 4, 5];
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      indices.forEach((teamIdx, pos) => {
+        state.teams[teamIdx].group = pos < 3 ? 'A' : 'B';
+      });
+      state.groupScores = {};
+      state.koScores = {
+        sf1: { a: '', b: '' },
+        sf2: { a: '', b: '' },
+        final: { a: '', b: '' },
+        third: { a: '', b: '' }
+      };
+      saveState();
+      renderAll();
+    }
+
+    // Standings calculation helper
+    function computeStandings(teamIds, matchesWithScores) {
+      const stats = {};
+      teamIds.forEach(id => {
+        stats[id] = {
+          id,
+          played: 0,
+          wins: 0,
+          losses: 0,
+          pf: 0,
+          pa: 0,
+          diff: 0,
+          pts: 0
+        };
+      });
+
+      matchesWithScores.forEach(({ aId, bId, scoreA, scoreB }) => {
+        if (scoreA === null || scoreB === null) return;
+        const sA = stats[aId];
+        const sB = stats[bId];
+        if (!sA || !sB) return;
+
+        sA.played++;
+        sB.played++;
+        sA.pf += scoreA;
+        sA.pa += scoreB;
+        sB.pf += scoreB;
+        sB.pa += scoreA;
+
+        if (scoreA > scoreB) {
+          sA.wins++;
+          sA.pts += 2;
+          sB.losses++;
+        } else if (scoreB > scoreA) {
+          sB.wins++;
+          sB.pts += 2;
+          sA.losses++;
+        } else {
+          // Draw fallback if someone enters equal scores
+          sA.pts += 1;
+          sB.pts += 1;
+        }
+      });
+
+      Object.values(stats).forEach(s => {
+        s.diff = s.pf - s.pa;
+      });
+
+      return Object.values(stats).sort((x, y) => {
+        if (y.pts !== x.pts) return y.pts - x.pts;
+        if (y.diff !== x.diff) return y.diff - x.diff;
+        if (y.pf !== x.pf) return y.pf - x.pf;
+        return x.id - y.id;
+      });
+    }
+
+    // Round-Robin Score Handler
+    function updateRRScore(key, side, value) {
+      if (!state.rrScores[key]) state.rrScores[key] = { a: '', b: '' };
+      state.rrScores[key][side] = value;
+      saveState();
+      renderRoundRobin();
+      renderPodium();
+    }
+
+    // Group Score Handler
+    function updateGroupScore(key, side, value) {
+      if (!state.groupScores[key]) state.groupScores[key] = { a: '', b: '' };
+      state.groupScores[key][side] = value;
+      saveState();
+      renderGroupsAndBracket();
+      renderPodium();
+    }
+
+    // Knockout Score Handler
+    function updateKOScore(matchKey, side, value) {
+      if (!state.koScores[matchKey]) state.koScores[matchKey] = { a: '', b: '' };
+      state.koScores[matchKey][side] = value;
+      saveState();
+      renderBracketOnly();
+      renderPodium();
+    }
+
+    // Render Teams
+    function renderTeams() {
+      const container = document.getElementById('teams-grid');
+      const isGroups = state.mode === 'groups';
+
+      container.innerHTML = state.teams.map(team => `
+        <div class="team-card">
+          <div class="team-top">
+            <div class="team-num">${team.id + 1}</div>
+            <input
+              type="text"
+              class="team-name-input"
+              value="${escapeHtml(team.name)}"
+              placeholder="Tên đội..."
+              onchange="updateTeamName(${team.id}, this.value)"
+            />
+            ${isGroups ? `
+              <select class="group-select" onchange="updateTeamGroup(${team.id}, this.value)" title="Chọn bảng đấu">
+                <option value="A" ${team.group === 'A' ? 'selected' : ''}>Bảng A</option>
+                <option value="B" ${team.group === 'B' ? 'selected' : ''}>Bảng B</option>
+              </select>
+            ` : ''}
+          </div>
+          <div class="members-list">
+            ${team.members.length === 0
+              ? '<span class="member-empty">Chưa có thành viên</span>'
+              : team.members.map((m, idx) => `
+                  <span class="member-chip">
+                    ${escapeHtml(m)}
+                    <button class="member-remove" title="Xóa thành viên" onclick="removeMember(${team.id}, ${idx})">×</button>
+                  </span>
+                `).join('')
+            }
+          </div>
+          <div class="add-member-row no-print">
+            <input
+              type="text"
+              id="member-input-${team.id}"
+              class="add-member-input"
+              placeholder="Nhập tên thành viên..."
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); addMember(${team.id}); }"
+            />
+            <button class="btn btn-primary btn-sm" onclick="addMember(${team.id})">+ Thêm</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Round Robin
+    function getRRMatchesFlat() {
+      const list = [];
+      RR_SCHEDULE.forEach(r => {
+        r.matches.forEach(([aId, bId], idx) => {
+          const key = `r${r.round}-${idx}`;
+          const sc = state.rrScores[key] || { a: '', b: '' };
+          list.push({
+            round: r.round,
+            key,
+            aId,
+            bId,
+            rawA: sc.a,
+            rawB: sc.b,
+            scoreA: parseScore(sc.a),
+            scoreB: parseScore(sc.b)
+          });
+        });
+      });
+      return list;
+    }
+
+    function renderRoundRobin() {
+      const matches = getRRMatchesFlat();
+      const standings = computeStandings([0, 1, 2, 3, 4, 5], matches);
+
+      // Progress
+      const completed = matches.filter(m => m.scoreA !== null && m.scoreB !== null).length;
+      document.getElementById('rr-progress').textContent = `${completed} / 15 trận`;
+
+      // Table
+      const tbody = document.getElementById('rr-standings-body');
+      tbody.innerHTML = standings.map((row, idx) => {
+        const team = state.teams[row.id];
+        const rank = idx + 1;
+        const rankClass = rank <= 3 ? `rank-${rank}` : '';
+        return `
+          <tr class="${rankClass}">
+            <td><span class="rank-pill">${rank}</span></td>
+            <td class="team-col">
+              <strong>${escapeHtml(team.name)}</strong>
+              <div class="team-sub">${escapeHtml(getTeamMembersText(team))}</div>
+            </td>
+            <td>${row.played}</td>
+            <td>${row.wins}</td>
+            <td>${row.losses}</td>
+            <td>${row.pf}</td>
+            <td>${row.pa}</td>
+            <td>${row.diff > 0 ? '+' + row.diff : row.diff}</td>
+            <td><strong>${row.pts}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Rounds
+      const roundsGrid = document.getElementById('rr-rounds-grid');
+      roundsGrid.innerHTML = RR_SCHEDULE.map(r => {
+        const roundMatches = matches.filter(m => m.round === r.round);
+        return `
+          <div class="round-box">
+            <div class="round-title">
+              <span>Vòng ${r.round}</span>
+              <span class="note-text">3 trận</span>
+            </div>
+            ${roundMatches.map(m => {
+              const tA = state.teams[m.aId];
+              const tB = state.teams[m.bId];
+              const hasResult = m.scoreA !== null && m.scoreB !== null && m.scoreA !== m.scoreB;
+              const aClass = hasResult ? (m.scoreA > m.scoreB ? 'winner' : 'loser') : '';
+              const bClass = hasResult ? (m.scoreB > m.scoreA ? 'winner' : 'loser') : '';
+              return `
+                <div class="match-card">
+                  <div class="match-row">
+                    <div class="match-team ${aClass}">
+                      <span class="match-team-name" title="${escapeHtml(tA.name)}">${escapeHtml(tA.name)}</span>
+                      <span class="match-team-members">${escapeHtml(getTeamMembersText(tA))}</span>
+                    </div>
+                    <div class="score-pair">
+                      <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}"
+                        placeholder="0" oninput="updateRRScore('${m.key}', 'a', this.value)" />
+                      <span class="score-sep">:</span>
+                      <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}"
+                        placeholder="0" oninput="updateRRScore('${m.key}', 'b', this.value)" />
+                    </div>
+                    <div class="match-team right ${bClass}">
+                      <span class="match-team-name" title="${escapeHtml(tB.name)}">${escapeHtml(tB.name)}</span>
+                      <span class="match-team-members">${escapeHtml(getTeamMembersText(tB))}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Group Stage + Knockout logic
+    function getGroupData(groupName) {
+      const teamIds = state.teams.filter(t => t.group === groupName).map(t => t.id);
+      const pairs = [];
+      for (let i = 0; i < teamIds.length; i++) {
+        for (let j = i + 1; j < teamIds.length; j++) {
+          const idx = pairs.length;
+          const key = `${groupName}-${idx}`;
+          const sc = state.groupScores[key] || { a: '', b: '' };
+          pairs.push({
+            key,
+            aId: teamIds[i],
+            bId: teamIds[j],
+            rawA: sc.a,
+            rawB: sc.b,
+            scoreA: parseScore(sc.a),
+            scoreB: parseScore(sc.b)
+          });
+        }
+      }
+      const standings = computeStandings(teamIds, pairs);
+      const playedCount = pairs.filter(p => p.scoreA !== null && p.scoreB !== null).length;
+      const allPlayed = pairs.length > 0 && playedCount === pairs.length;
+      return { teamIds, pairs, standings, playedCount, allPlayed };
+    }
+
+    function getKnockoutState() {
+      const gA = getGroupData('A');
+      const gB = getGroupData('B');
+      const validGroups = gA.teamIds.length === 3 && gB.teamIds.length === 3;
+
+      const a1 = validGroups && gA.playedCount > 0 ? gA.standings[0].id : null;
+      const a2 = validGroups && gA.playedCount > 0 ? gA.standings[1].id : null;
+      const b1 = validGroups && gB.playedCount > 0 ? gB.standings[0].id : null;
+      const b2 = validGroups && gB.playedCount > 0 ? gB.standings[1].id : null;
+
+      function evalKO(key, aId, bId) {
+        const sc = state.koScores[key] || { a: '', b: '' };
+        const sA = parseScore(sc.a);
+        const sB = parseScore(sc.b);
+        let winner = null;
+        let loser = null;
+        if (aId !== null && bId !== null && sA !== null && sB !== null && sA !== sB) {
+          winner = sA > sB ? aId : bId;
+          loser = sA > sB ? bId : aId;
+        }
+        return { key, aId, bId, rawA: sc.a, rawB: sc.b, sA, sB, winner, loser };
+      }
+
+      const sf1 = evalKO('sf1', a1, b2);
+      const sf2 = evalKO('sf2', b1, a2);
+      const finalMatch = evalKO('final', sf1.winner, sf2.winner);
+      const thirdMatch = evalKO('third', sf1.loser, sf2.loser);
+
+      return { gA, gB, validGroups, sf1, sf2, finalMatch, thirdMatch };
+    }
+
+    function renderGroupsAndBracket() {
+      const { gA, gB, validGroups } = getKnockoutState();
+      const warnEl = document.getElementById('group-balance-warning');
+      if (!validGroups) {
+        warnEl.classList.remove('hidden');
+        warnEl.textContent = `Lưu ý: Hiện tại Bảng A có ${gA.teamIds.length} đội và Bảng B có ${gB.teamIds.length} đội. Vui lòng chia đều mỗi bảng đúng 3 đội để mở khóa sơ đồ Bán kết.`;
+      } else {
+        warnEl.classList.add('hidden');
+      }
+
+      const container = document.getElementById('groups-container');
+      container.innerHTML = [
+        { name: 'A', data: gA },
+        { name: 'B', data: gB }
+      ].map(({ name, data }) => `
+        <div class="group-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:1rem; color:var(--court-dark);">Bảng ${name} (${data.teamIds.length} đội)</strong>
+            <span class="badge ${data.allPlayed ? 'badge-green' : 'badge-blue'}">${data.playedCount} / ${data.pairs.length} trận</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="team-col">Đội</th>
+                  <th>Đ</th>
+                  <th>T</th>
+                  <th>B</th>
+                  <th>HS</th>
+                  <th>Điểm</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.standings.map((row, idx) => {
+                  const team = state.teams[row.id];
+                  const qualify = idx < 2 ? 'qualify' : '';
+                  return `
+                    <tr class="${qualify}">
+                      <td><span class="rank-pill">${idx + 1}</span></td>
+                      <td class="team-col">
+                        <strong>${escapeHtml(team.name)}</strong>
+                        <div class="team-sub">${escapeHtml(getTeamMembersText(team))}</div>
+                      </td>
+                      <td>${row.played}</td>
+                      <td>${row.wins}</td>
+                      <td>${row.losses}</td>
+                      <td>${row.diff > 0 ? '+' + row.diff : row.diff}</td>
+                      <td><strong>${row.pts}</strong></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${data.pairs.length === 0
+              ? '<div class="note-text">Cần ít nhất 2 đội trong bảng để tạo lịch đấu.</div>'
+              : data.pairs.map((m, idx) => {
+                  const tA = state.teams[m.aId];
+                  const tB = state.teams[m.bId];
+                  const hasResult = m.scoreA !== null && m.scoreB !== null && m.scoreA !== m.scoreB;
+                  const aClass = hasResult ? (m.scoreA > m.scoreB ? 'winner' : 'loser') : '';
+                  const bClass = hasResult ? (m.scoreB > m.scoreA ? 'winner' : 'loser') : '';
+                  return `
+                    <div class="match-card">
+                      <div class="match-label">Trận ${idx + 1} — Bảng ${name}</div>
+                      <div class="match-row">
+                        <div class="match-team ${aClass}">
+                          <span class="match-team-name">${escapeHtml(tA.name)}</span>
+                          <span class="match-team-members">${escapeHtml(getTeamMembersText(tA))}</span>
+                        </div>
+                        <div class="score-pair">
+                          <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}"
+                            placeholder="0" oninput="updateGroupScore('${m.key}', 'a', this.value)" />
+                          <span class="score-sep">:</span>
+                          <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}"
+                            placeholder="0" oninput="updateGroupScore('${m.key}', 'b', this.value)" />
+                        </div>
+                        <div class="match-team right ${bClass}">
+                          <span class="match-team-name">${escapeHtml(tB.name)}</span>
+                          <span class="match-team-members">${escapeHtml(getTeamMembersText(tB))}</span>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')
+            }
+          </div>
+        </div>
+      `).join('');
+
+      renderBracketOnly();
+    }
+
+    function renderKnockoutCard(title, match, placeholderA, placeholderB, extraClass = '') {
+      const tA = match.aId !== null ? state.teams[match.aId] : null;
+      const tB = match.bId !== null ? state.teams[match.bId] : null;
+      const disabled = !tA || !tB ? 'disabled' : '';
+
+      return `
+        <div class="knockout-card ${extraClass}">
+          <div class="match-label" style="margin-bottom:8px;">${title}</div>
+          <div class="ko-team-row ${match.winner !== null && match.winner === match.aId ? 'winner' : ''}">
+            <div class="ko-team-info">
+              <div class="ko-team-name">${tA ? escapeHtml(tA.name) : `<span style="color:var(--text-muted)">${placeholderA}</span>`}</div>
+              <div class="ko-team-members">${tA ? escapeHtml(getTeamMembersText(tA)) : 'Chờ kết quả vòng trước'}</div>
+            </div>
+            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawA)}" placeholder="0"
+              ${disabled} oninput="updateKOScore('${match.key}', 'a', this.value)" />
+          </div>
+          <div class="ko-team-row ${match.winner !== null && match.winner === match.bId ? 'winner' : ''}">
+            <div class="ko-team-info">
+              <div class="ko-team-name">${tB ? escapeHtml(tB.name) : `<span style="color:var(--text-muted)">${placeholderB}</span>`}</div>
+              <div class="ko-team-members">${tB ? escapeHtml(getTeamMembersText(tB)) : 'Chờ kết quả vòng trước'}</div>
+            </div>
+            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawB)}" placeholder="0"
+              ${disabled} oninput="updateKOScore('${match.key}', 'b', this.value)" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBracketOnly() {
+      const { sf1, sf2, finalMatch, thirdMatch } = getKnockoutState();
+      const bracketEl = document.getElementById('knockout-bracket');
+
+      bracketEl.innerHTML = `
+        <div class="bracket-grid">
+          <div class="bracket-col">
+            <div class="bracket-col-title">Bán Kết</div>
+            ${renderKnockoutCard('Bán Kết 1 (Nhất A vs Nhì B)', sf1, 'Nhất Bảng A', 'Nhì Bảng B')}
+            ${renderKnockoutCard('Bán Kết 2 (Nhất B vs Nhì A)', sf2, 'Nhất Bảng B', 'Nhì Bảng A')}
+          </div>
+
+          <div class="bracket-connectors">
+            <svg class="connector-svg" viewBox="0 0 60 190" preserveAspectRatio="none">
+              <path d="M 0 30 H 30 V 95 H 60" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+              <path d="M 0 160 H 30 V 95" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="bracket-col">
+            <div class="bracket-col-title">Chung Kết &amp; Hạng 3</div>
+            ${renderKnockoutCard('🥇 Chung Kết (Tranh Nhất - Nhì)', finalMatch, 'Thắng Bán Kết 1', 'Thắng Bán Kết 2', 'final-card')}
+            ${renderKnockoutCard('🥉 Tranh Hạng Ba', thirdMatch, 'Thua Bán Kết 1', 'Thua Bán Kết 2', 'third-card')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Podium
+    function renderPodium() {
+      const podiumGrid = document.getElementById('podium-grid');
+      const statusBadge = document.getElementById('podium-status');
+      const hintEl = document.getElementById('podium-hint');
+
+      let first = null, second = null, third = null;
+      let isOfficial = false;
+      let hasAny = false;
+
+      if (state.mode === 'roundrobin') {
+        const matches = getRRMatchesFlat();
+        const completed = matches.filter(m => m.scoreA !== null && m.scoreB !== null).length;
+        hasAny = completed > 0;
+        isOfficial = completed === 15;
+        if (hasAny) {
+          const standings = computeStandings([0, 1, 2, 3, 4, 5], matches);
+          first = state.teams[standings[0].id];
+          second = state.teams[standings[1].id];
+          third = state.teams[standings[2].id];
+        }
+        hintEl.textContent = isOfficial
+          ? 'Tất cả 15 trận vòng tròn đã hoàn tất.'
+          : `Đã đấu ${completed}/15 trận — Thứ hạng đang cập nhật tạm tính.`;
+      } else {
+        const { finalMatch, thirdMatch } = getKnockoutState();
+        if (finalMatch.winner !== null) {
+          first = state.teams[finalMatch.winner];
+          second = state.teams[finalMatch.loser];
+          hasAny = true;
+        }
+        if (thirdMatch.winner !== null) {
+          third = state.teams[thirdMatch.winner];
+          hasAny = true;
+        }
+        isOfficial = finalMatch.winner !== null && thirdMatch.winner !== null;
+        hintEl.textContent = isOfficial
+          ? 'Giải đấu đã hoàn tất trận Chung Kết và Tranh Hạng 3.'
+          : 'Hoàn thành vòng bảng, Bán kết, Chung kết và Tranh hạng 3 để xác định đủ 3 vị trí.';
+      }
+
+      if (isOfficial) {
+        statusBadge.className = 'badge badge-green';
+        statusBadge.textContent = 'Kết quả chính thức';
+      } else if (hasAny) {
+        statusBadge.className = 'badge badge-blue';
+        statusBadge.textContent = 'Đang thi đấu (Tạm tính)';
+      } else {
+        statusBadge.className = 'badge badge-yellow';
+        statusBadge.textContent = 'Chưa có kết quả';
+      }
+
+      const cardHtml = (cls, medal, label, team) => `
+        <div class="podium-card ${cls}">
+          <div class="podium-medal">${medal}</div>
+          <div class="podium-rank">${label}</div>
+          <div class="podium-team">${team ? escapeHtml(team.name) : '— Chưa xác định —'}</div>
+          <div class="podium-members">${team ? escapeHtml(getTeamMembersText(team)) : 'Chờ kết quả thi đấu'}</div>
+        </div>
+      `;
+
+      podiumGrid.innerHTML =
+        cardHtml('first', '🥇', 'Giải Nhất', first) +
+        cardHtml('second', '🥈', 'Giải Nhì', second) +
+        cardHtml('third', '🥉', 'Giải Ba', third);
+    }
+
+    function renderMatchesAndResults() {
+      if (state.mode === 'roundrobin') {
+        renderRoundRobin();
+      } else {
+        renderGroupsAndBracket();
+      }
+      renderPodium();
+    }
+
+    function renderAll() {
+      const isRR = state.mode === 'roundrobin';
+      document.getElementById('tab-roundrobin').classList.toggle('active', isRR);
+      document.getElementById('tab-groups').classList.toggle('active', !isRR);
+      document.getElementById('view-roundrobin').classList.toggle('hidden', !isRR);
+      document.getElementById('view-groups').classList.toggle('hidden', isRR);
+      document.getElementById('btn-random-groups').classList.toggle('hidden', isRR);
+
+      const diagRR = document.getElementById('diag-tab-rr');
+      const diagGrp = document.getElementById('diag-tab-groups');
+      if (diagRR && diagGrp) {
+        diagRR.classList.toggle('active', isRR);
+        diagGrp.classList.toggle('active', !isRR);
+      }
+
+      renderTeams();
+      renderMatchesAndResults();
+      if (isDiagramOpen) renderDiagramView();
+    }
+
+    let isDiagramOpen = false;
+
+    function toggleDiagramView(forceState) {
+      isDiagramOpen = typeof forceState === 'boolean' ? forceState : !isDiagramOpen;
+      document.getElementById('diagram-view').classList.toggle('hidden', !isDiagramOpen);
+      document.getElementById('main-editor').classList.toggle('hidden', isDiagramOpen);
+      document.getElementById('btn-diagram').classList.toggle('active', isDiagramOpen);
+      if (isDiagramOpen) {
+        renderDiagramView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderDiagramView() {
+      const canvas = document.getElementById('diagram-canvas');
+      if (state.mode === 'roundrobin') {
+        const matches = getRRMatchesFlat();
+        const standings = computeStandings([0, 1, 2, 3, 4, 5], matches);
+        const completed = matches.filter(m => m.scoreA !== null && m.scoreB !== null).length;
+
+        const roundsHtml = RR_SCHEDULE.map(r => {
+          const rMatches = matches.filter(m => m.round === r.round);
+          return `
+            <div class="rr-diag-col">
+              <div class="fb-col-header">Vòng ${r.round}</div>
+              ${rMatches.map(m => {
+                const tA = state.teams[m.aId];
+                const tB = state.teams[m.bId];
+                const done = m.scoreA !== null && m.scoreB !== null;
+                const winA = done && m.scoreA > m.scoreB;
+                const winB = done && m.scoreB > m.scoreA;
+                return `
+                  <div class="rr-diag-match">
+                    <div class="fb-team-line ${winA ? 'win' : ''}">
+                      <span>${escapeHtml(tA.name)}</span>
+                      <span class="fb-score">${done ? m.scoreA : '-'}</span>
+                    </div>
+                    <div class="fb-team-line ${winB ? 'win' : ''}">
+                      <span>${escapeHtml(tB.name)}</span>
+                      <span class="fb-score">${done ? m.scoreB : '-'}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }).join('');
+
+        const podiumCards = [0, 1, 2].map(idx => {
+          const row = standings[idx];
+          const team = completed > 0 ? state.teams[row.id] : null;
+          const medals = ['🥇', '🥈', '🥉'];
+          const labels = ['Giải Nhất', 'Giải Nhì', 'Giải Ba'];
+          const cls = ['r1', 'r2', 'r3'][idx];
+          return `
+            <div class="fb-rank-card ${cls}" style="flex:1; min-width:220px;">
+              <span style="font-size:1.7rem;">${medals[idx]}</span>
+              <div>
+                <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">${labels[idx]}</div>
+                <div style="font-weight:800; font-size:1rem;">${team ? escapeHtml(team.name) : '— Chưa xác định —'}</div>
+                <div class="fb-sub">${team ? `${escapeHtml(getTeamMembersText(team))} • ${row.pts}đ (HS ${row.diff >= 0 ? '+' + row.diff : row.diff})` : 'Chờ kết quả'}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        canvas.innerHTML = `
+          <div class="diagram-heading">
+            <h2>Sơ Đồ Thi Đấu Vòng Tròn (6 Đội — 5 Vòng)</h2>
+            <p>Đã hoàn thành ${completed}/15 trận • Tự động xếp hạng Nhất, Nhì, Ba theo Điểm → Hiệu số → Điểm ghi</p>
+          </div>
+          <div class="rr-diagram-rounds">${roundsHtml}</div>
+          <div class="rr-flow-arrow">⬇ Xếp Hạng Chung Cuộc ⬇</div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">${podiumCards}</div>
+        `;
+      } else {
+        const { gA, gB, sf1, sf2, finalMatch, thirdMatch } = getKnockoutState();
+
+        const renderGroupNode = (label, gData) => `
+          <div class="fb-node">
+            <div class="fb-node-title">
+              <span>${label}</span>
+              <span>${gData.playedCount}/${gData.pairs.length} trận</span>
+            </div>
+            ${gData.standings.map((row, idx) => {
+              const t = state.teams[row.id];
+              return `
+                <div class="fb-team-line ${idx < 2 ? 'qual' : ''}">
+                  <div>
+                    <div><strong>${idx + 1}. ${escapeHtml(t.name)}</strong></div>
+                    <div class="fb-sub">${escapeHtml(getTeamMembersText(t))}</div>
+                  </div>
+                  <span class="fb-score">${row.pts}đ</span>
+                </div>
+              `;
+            }).join('')}
+            <div class="fb-mini-matches">
+              ${gData.pairs.map(m => {
+                const tA = state.teams[m.aId];
+                const tB = state.teams[m.bId];
+                const sc = (m.scoreA !== null && m.scoreB !== null) ? `${m.scoreA} - ${m.scoreB}` : 'vs';
+                return `<div class="fb-mini-match"><span>${escapeHtml(tA.name)} - ${escapeHtml(tB.name)}</span><strong>${sc}</strong></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        const renderKONode = (title, match, phA, phB, extra = '') => {
+          const tA = match.aId !== null ? state.teams[match.aId] : null;
+          const tB = match.bId !== null ? state.teams[match.bId] : null;
+          return `
+            <div class="fb-node ${extra}">
+              <div class="fb-node-title"><span>${title}</span></div>
+              <div class="fb-team-line ${match.winner !== null && match.winner === match.aId ? 'win' : ''}">
+                <div>
+                  <div>${tA ? escapeHtml(tA.name) : `<span class="fb-sub">${phA}</span>`}</div>
+                  ${tA ? `<div class="fb-sub">${escapeHtml(getTeamMembersText(tA))}</div>` : ''}
+                </div>
+                <span class="fb-score">${match.sA !== null ? match.sA : '-'}</span>
+              </div>
+              <div class="fb-team-line ${match.winner !== null && match.winner === match.bId ? 'win' : ''}">
+                <div>
+                  <div>${tB ? escapeHtml(tB.name) : `<span class="fb-sub">${phB}</span>`}</div>
+                  ${tB ? `<div class="fb-sub">${escapeHtml(getTeamMembersText(tB))}</div>` : ''}
+                </div>
+                <span class="fb-score">${match.sB !== null ? match.sB : '-'}</span>
+              </div>
+            </div>
+          `;
+        };
+
+        const first = finalMatch.winner !== null ? state.teams[finalMatch.winner] : null;
+        const second = finalMatch.loser !== null ? state.teams[finalMatch.loser] : null;
+        const third = thirdMatch.winner !== null ? state.teams[thirdMatch.winner] : null;
+
+        const rankItem = (cls, medal, label, team) => `
+          <div class="fb-rank-card ${cls}">
+            <span style="font-size:1.5rem;">${medal}</span>
+            <div style="min-width:0;">
+              <div style="font-size:0.72rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">${label}</div>
+              <div style="font-weight:800; font-size:0.92rem;">${team ? escapeHtml(team.name) : '— Chờ KQ —'}</div>
+              ${team ? `<div class="fb-sub">${escapeHtml(getTeamMembersText(team))}</div>` : ''}
+            </div>
+          </div>
+        `;
+
+        canvas.innerHTML = `
+          <div class="diagram-heading">
+            <h2>Sơ Đồ Thi Đấu Chia 2 Bảng &amp; Đấu Loại Trực Tiếp</h2>
+            <p>Vòng Bảng (Bảng A &amp; B) → Bán Kết → Chung Kết &amp; Tranh Hạng Ba → Nhất, Nhì, Ba</p>
+          </div>
+          <div class="full-bracket">
+            <div class="fb-col">
+              <div class="fb-col-header">Vòng Bảng</div>
+              ${renderGroupNode('Bảng A (Top 2 vào BK)', gA)}
+              ${renderGroupNode('Bảng B (Top 2 vào BK)', gB)}
+            </div>
+
+            <div class="fb-connector">
+              <svg viewBox="0 0 44 240" preserveAspectRatio="none">
+                <path d="M 0 60 H 22 V 60 H 44" fill="none" stroke="#94a3b8" stroke-width="2" />
+                <path d="M 0 180 H 22 V 180 H 44" fill="none" stroke="#94a3b8" stroke-width="2" />
+                <path d="M 22 60 L 22 180" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+              </svg>
+            </div>
+
+            <div class="fb-col">
+              <div class="fb-col-header">Bán Kết</div>
+              ${renderKONode('Bán Kết 1 (Nhất A vs Nhì B)', sf1, 'Nhất Bảng A', 'Nhì Bảng B')}
+              ${renderKONode('Bán Kết 2 (Nhất B vs Nhì A)', sf2, 'Nhất Bảng B', 'Nhì Bảng A')}
+            </div>
+
+            <div class="fb-connector">
+              <svg viewBox="0 0 44 240" preserveAspectRatio="none">
+                <path d="M 0 60 H 22 V 120 H 44" fill="none" stroke="#94a3b8" stroke-width="2" />
+                <path d="M 0 180 H 22 V 120" fill="none" stroke="#94a3b8" stroke-width="2" />
+              </svg>
+            </div>
+
+            <div class="fb-col">
+              <div class="fb-col-header">Chung Kết &amp; Hạng 3</div>
+              ${renderKONode('🥇 Chung Kết', finalMatch, 'Thắng BK1', 'Thắng BK2', 'final')}
+              ${renderKONode('🥉 Tranh Hạng 3', thirdMatch, 'Thua BK1', 'Thua BK2', 'third')}
+            </div>
+
+            <div class="fb-connector">
+              <svg viewBox="0 0 44 240" preserveAspectRatio="none">
+                <path d="M 0 65 H 44" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+                <path d="M 0 175 H 44" fill="none" stroke="#d97706" stroke-width="2.5" />
+              </svg>
+            </div>
+
+            <div class="fb-col">
+              <div class="fb-col-header">Chung Cuộc</div>
+              <div class="fb-podium-box">
+                ${rankItem('r1', '🥇', 'Giải Nhất', first)}
+                ${rankItem('r2', '🥈', 'Giải Nhì', second)}
+                ${rankItem('r3', '🥉', 'Giải Ba', third)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Utility Actions
+    function fillDemoScores() {
+      const randMatch = () => {
+        const winA = Math.random() > 0.45;
+        const loserPts = Math.floor(Math.random() * 9) + 1; // 1..9
+        return winA ? { a: '11', b: String(loserPts) } : { a: String(loserPts), b: '11' };
+      };
+
+      if (state.mode === 'roundrobin') {
+        RR_SCHEDULE.forEach(r => {
+          r.matches.forEach((_, idx) => {
+            state.rrScores[`r${r.round}-${idx}`] = randMatch();
+          });
+        });
+      } else {
+        ['A', 'B'].forEach(g => {
+          for (let i = 0; i < 3; i++) {
+            state.groupScores[`${g}-${i}`] = randMatch();
+          }
+        });
+        state.koScores.sf1 = randMatch();
+        state.koScores.sf2 = randMatch();
+        state.koScores.final = randMatch();
+        state.koScores.third = randMatch();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function resetScores() {
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ điểm số hiện tại không?')) return;
+      state.rrScores = {};
+      state.groupScores = {};
+      state.koScores = {
+        sf1: { a: '', b: '' },
+        sf2: { a: '', b: '' },
+        final: { a: '', b: '' },
+        third: { a: '', b: '' }
+      };
+      saveState();
+      renderAll();
+    }
+
+    function resetAll() {
+      if (!confirm('Đặt lại toàn bộ tên đội, thành viên và điểm số về mặc định?')) return;
+      state = createDefaultState();
+      saveState();
+      renderAll();
+    }
+
+    // Init
+    renderAll();
+  </script>
+</body>
+</html>

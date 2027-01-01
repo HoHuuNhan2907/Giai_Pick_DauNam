@@ -1109,6 +1109,293 @@
         font-size: 0.75rem;
       }
     }
+
+    /* Member Pool & Spinning Wheel Draw */
+    .draw-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .draw-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pool-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .pool-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .pool-toolbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .pool-empty {
+      width: 100%;
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .pool-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .pool-item:hover {
+      border-color: var(--court);
+    }
+
+    .pool-item.selected {
+      background: var(--court-light);
+      border-color: var(--court);
+      color: var(--court-dark);
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
+    }
+
+    .pool-item.assigned:not(.selected) {
+      opacity: 0.72;
+      background: #f1f5f9;
+    }
+
+    .pool-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      line-height: 1;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .pool-item.selected .pool-check {
+      background: var(--court);
+      border-color: var(--court);
+      color: #fff;
+    }
+
+    .pool-team-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .pool-gender-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .pool-gender-m {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .pool-gender-f {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .gender-select {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pool-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .pool-remove:hover {
+      color: var(--danger);
+    }
+
+    .wheel-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+    }
+
+    .wheel-target-banner {
+      width: 100%;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .wheel-target-banner.ready {
+      background: var(--court-light);
+      border-color: #86efac;
+      color: var(--court-dark);
+    }
+
+    .wheel-options {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      max-width: 100%;
+      display: grid;
+      place-items: center;
+      margin-top: 6px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid #dc2626;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+    }
+
+    .wheel-rotator {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16), 0 0 0 6px #fff, 0 0 0 8px var(--border);
+      transition: transform 3.4s cubic-bezier(0.12, 0.82, 0.18, 1);
+      cursor: pointer;
+    }
+
+    .wheel-rotator.disabled {
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .wheel-rotator svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .wheel-center-btn {
+      position: absolute;
+      z-index: 4;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: linear-gradient(135deg, var(--court) 0%, var(--court-dark) 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .wheel-center-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+      filter: brightness(1.08);
+    }
+
+    .wheel-center-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .wheel-result-banner {
+      width: 100%;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -1171,6 +1458,69 @@
         <span class="note-text" id="podium-hint">Nhập tỉ số các trận đấu rồi bấm «Cập nhật kết quả» để tính thứ hạng.</span>
       </div>
       <div class="podium-grid" id="podium-grid"></div>
+    </section>
+
+    <!-- Member Pool & Spinning Wheel Draw -->
+    <section class="card no-print" id="draw-section">
+      <div class="card-header">
+        <div class="card-title">
+          🎡 Bốc Thăm Chia Đội
+          <span class="badge badge-blue" id="pool-total-badge">0 thành viên</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="addSamplePoolMembers()">🎲 Thêm 12 mẫu</button>
+          <button class="btn btn-outline btn-sm" onclick="clearTeamMembersForDraw()">🧹 Xóa TV các đội</button>
+          <button class="btn btn-danger-outline btn-sm" onclick="clearMemberPool()">🗑️ Xóa DS chờ</button>
+        </div>
+      </div>
+
+      <div class="draw-grid">
+        <div class="pool-panel">
+          <div class="add-member-row">
+            <input
+              type="text"
+              id="pool-member-input"
+              class="add-member-input"
+              placeholder="Nhập tên thành viên (cách nhau dấu phẩy)..."
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); addPoolMembers(); }"
+            />
+            <select id="pool-gender-select" class="gender-select" title="Chọn giới tính">
+              <option value="M">👨 Nam</option>
+              <option value="F">👩 Nữ</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="addPoolMembers()">+ Thêm</button>
+          </div>
+
+          <div class="pool-toolbar">
+            <span id="pool-selected-count">Đã chọn 0 / 0 thành viên</span>
+            <div class="pool-toolbar-actions">
+              <button class="btn btn-outline btn-sm" onclick="selectPoolMembers('unassigned')">Chọn chưa chia</button>
+              <button class="btn btn-outline btn-sm" onclick="selectPoolMembers('all')">Chọn tất cả</button>
+              <button class="btn btn-outline btn-sm" onclick="selectPoolMembers('none')">Bỏ chọn</button>
+            </div>
+          </div>
+
+          <div class="pool-list" id="pool-list"></div>
+        </div>
+
+        <div class="wheel-panel">
+          <div class="wheel-target-banner" id="wheel-target-banner">
+            Chọn tên thành viên bên trái rồi bấm vào vòng quay
+          </div>
+          <label class="wheel-options">
+            <input type="checkbox" id="wheel-balance-toggle" checked onchange="renderDrawWheel()" />
+            Chia chuẩn 1 Nam + 1 Nữ mỗi đội (người cuối tự xếp)
+          </label>
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <div class="wheel-rotator" id="wheel-rotator" onclick="spinDrawWheel()" title="Bấm để quay số chia đội">
+              <svg id="draw-wheel-svg" viewBox="0 0 320 320" aria-label="Vòng quay chia đội"></svg>
+            </div>
+            <button class="wheel-center-btn" id="wheel-spin-btn" onclick="spinDrawWheel()">QUAY</button>
+          </div>
+          <div class="wheel-result-banner hidden" id="wheel-result-banner"></div>
+        </div>
+      </div>
     </section>
 
     <!-- Teams & Members -->
@@ -1293,7 +1643,8 @@
           sf2: { a: '', b: '' },
           final: { a: '', b: '' },
           third: { a: '', b: '' }
-        }
+        },
+        memberPool: []    // { id, name, selected, assignedTeamId }
       };
     }
 
@@ -1305,7 +1656,10 @@
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
         if (!parsed.teams || parsed.teams.length !== 6) return createDefaultState();
-        return { ...createDefaultState(), ...parsed };
+        const merged = { ...createDefaultState(), ...parsed };
+        if (!Array.isArray(merged.memberPool)) merged.memberPool = [];
+        merged.memberPool = merged.memberPool.map(m => ({ ...m, gender: m.gender === 'F' ? 'F' : 'M' }));
+        return merged;
       } catch {
         return createDefaultState();
       }
@@ -1348,6 +1702,7 @@
     function updateTeamName(teamId, name) {
       state.teams[teamId].name = name.trim() || `Đội ${teamId + 1}`;
       saveState();
+      renderDrawWheel();
       renderMatchesAndResults();
     }
 
@@ -1373,6 +1728,7 @@
       state.teams[teamId].members.push(name);
       input.value = '';
       saveState();
+      renderDrawWheel();
       renderTeams();
       renderMatchesAndResults();
     }
@@ -1380,6 +1736,7 @@
     function removeMember(teamId, idx) {
       state.teams[teamId].members.splice(idx, 1);
       saveState();
+      renderDrawWheel();
       renderTeams();
       renderMatchesAndResults();
     }
@@ -1508,6 +1865,365 @@
       state.koScores[matchKey][side] = value;
       saveState();
       setPendingScoreChanges(true);
+    }
+
+    // Member Pool & Spinning Wheel Draw
+    const WHEEL_COLORS = ['#15803d', '#0284c7', '#d97706', '#7c3aed', '#db2777', '#0d9488'];
+    let wheelSpinning = false;
+    let currentWheelDeg = 0;
+
+    function isDefaultPlaceholderMember(name) {
+      return /^Thành viên \d+[A-Z]$/i.test(String(name).trim());
+    }
+
+    function getRealMemberCount(team) {
+      return (team.members || []).filter(m => !isDefaultPlaceholderMember(m)).length;
+    }
+
+    function addPoolMembers() {
+      const input = document.getElementById('pool-member-input');
+      const genderSelect = document.getElementById('pool-gender-select');
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const gender = genderSelect ? genderSelect.value : 'M';
+      const names = raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+      if (names.length === 0) return;
+
+      names.forEach(name => {
+        state.memberPool.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name,
+          gender,
+          selected: true,
+          assignedTeamId: null
+        });
+      });
+
+      input.value = '';
+      saveState();
+      renderMemberPool();
+    }
+
+    function addSamplePoolMembers() {
+      const samples = [
+        { name: 'An', gender: 'M' },
+        { name: 'Bình', gender: 'M' },
+        { name: 'Dũng', gender: 'M' },
+        { name: 'Hải', gender: 'M' },
+        { name: 'Minh', gender: 'M' },
+        { name: 'Tuấn', gender: 'M' },
+        { name: 'Châu', gender: 'F' },
+        { name: 'Giang', gender: 'F' },
+        { name: 'Khánh', gender: 'F' },
+        { name: 'Linh', gender: 'F' },
+        { name: 'Mai', gender: 'F' },
+        { name: 'Phương', gender: 'F' }
+      ];
+      samples.forEach(item => {
+        state.memberPool.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: item.name,
+          gender: item.gender,
+          selected: true,
+          assignedTeamId: null
+        });
+      });
+      saveState();
+      renderMemberPool();
+    }
+
+    function togglePoolMemberGender(memberId, event) {
+      if (event) event.stopPropagation();
+      if (wheelSpinning) return;
+      const item = state.memberPool.find(m => m.id === memberId);
+      if (!item) return;
+      item.gender = item.gender === 'F' ? 'M' : 'F';
+      saveState();
+      renderMemberPool();
+    }
+
+    function togglePoolMember(memberId) {
+      if (wheelSpinning) return;
+      const item = state.memberPool.find(m => m.id === memberId);
+      if (!item) return;
+      item.selected = !item.selected;
+      saveState();
+      renderMemberPool();
+    }
+
+    function removePoolMember(memberId, event) {
+      if (event) event.stopPropagation();
+      if (wheelSpinning) return;
+      state.memberPool = state.memberPool.filter(m => m.id !== memberId);
+      saveState();
+      renderMemberPool();
+    }
+
+    function selectPoolMembers(mode) {
+      if (wheelSpinning) return;
+      state.memberPool.forEach(m => {
+        if (mode === 'all') m.selected = true;
+        else if (mode === 'none') m.selected = false;
+        else if (mode === 'unassigned') m.selected = m.assignedTeamId === null;
+      });
+      saveState();
+      renderMemberPool();
+    }
+
+    function clearMemberPool() {
+      if (wheelSpinning) return;
+      if (state.memberPool.length === 0) return;
+      if (!confirm('Xóa toàn bộ danh sách thành viên chờ bốc thăm?')) return;
+      state.memberPool = [];
+      saveState();
+      renderMemberPool();
+    }
+
+    function clearTeamMembersForDraw() {
+      if (wheelSpinning) return;
+      if (!confirm('Xóa thành viên hiện tại của cả 6 đội để bốc thăm lại từ đầu?')) return;
+      state.teams.forEach(t => { t.members = []; });
+      state.memberPool.forEach(m => {
+        m.assignedTeamId = null;
+        m.selected = true;
+      });
+      const resBanner = document.getElementById('wheel-result-banner');
+      if (resBanner) resBanner.classList.add('hidden');
+      saveState();
+      renderAll();
+    }
+
+    function renderMemberPool() {
+      const listEl = document.getElementById('pool-list');
+      const totalBadge = document.getElementById('pool-total-badge');
+      const countEl = document.getElementById('pool-selected-count');
+      const targetBanner = document.getElementById('wheel-target-banner');
+      if (!listEl) return;
+
+      const total = state.memberPool.length;
+      const selectedList = state.memberPool.filter(m => m.selected);
+
+      totalBadge.textContent = `${total} thành viên`;
+      countEl.textContent = `Đã chọn ${selectedList.length} / ${total} thành viên`;
+
+      if (total === 0) {
+        listEl.innerHTML = '<div class="pool-empty">Chưa có thành viên nào. Nhập tên ở trên hoặc bấm «Thêm 12 mẫu» để bắt đầu bốc thăm.</div>';
+      } else {
+        listEl.innerHTML = state.memberPool.map(m => {
+          const gender = m.gender === 'F' ? 'F' : 'M';
+          const genderLabel = gender === 'F' ? '👩 Nữ' : '👨 Nam';
+          const genderClass = gender === 'F' ? 'pool-gender-f' : 'pool-gender-m';
+          const teamTag = m.assignedTeamId !== null && state.teams[m.assignedTeamId]
+            ? `<span class="pool-team-tag">${escapeHtml(state.teams[m.assignedTeamId].name)}</span>`
+            : '';
+          return `
+            <div class="pool-item ${m.selected ? 'selected' : ''} ${m.assignedTeamId !== null ? 'assigned' : ''}" onclick="togglePoolMember('${m.id}')">
+              <span class="pool-check">${m.selected ? '✓' : ''}</span>
+              <span>${escapeHtml(m.name)}</span>
+              <button class="pool-gender-btn ${genderClass}" title="Bấm để đổi Nam/Nữ" onclick="togglePoolMemberGender('${m.id}', event)">${genderLabel}</button>
+              ${teamTag}
+              <button class="pool-remove" title="Xóa khỏi danh sách" onclick="removePoolMember('${m.id}', event)">×</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (selectedList.length === 0) {
+        targetBanner.classList.remove('ready');
+        targetBanner.textContent = 'Chọn ít nhất 1 thành viên bên trái rồi bấm vào vòng quay';
+      } else {
+        targetBanner.classList.add('ready');
+        const nextMember = selectedList[0];
+        const nextGender = nextMember.gender === 'F' ? 'Nữ' : 'Nam';
+        const nextName = `${escapeHtml(nextMember.name)} (${nextGender})`;
+        const extra = selectedList.length > 1 ? ` (+${selectedList.length - 1} người chờ)` : '';
+        targetBanner.innerHTML = `🎯 Sẵn sàng quay cho: <strong>${nextName}</strong>${extra}`;
+      }
+    }
+
+    function getTeamGenderCounts(teamId) {
+      let male = 0;
+      let female = 0;
+      state.memberPool.forEach(m => {
+        if (m.assignedTeamId === teamId) {
+          if (m.gender === 'F') female++;
+          else male++;
+        }
+      });
+      return { male, female };
+    }
+
+    function renderDrawWheel() {
+      const svg = document.getElementById('draw-wheel-svg');
+      if (!svg) return;
+
+      const cx = 160;
+      const cy = 160;
+      const r = 156;
+      const sliceDeg = 60;
+
+      const slicesHtml = state.teams.map((team, i) => {
+        const startDeg = i * sliceDeg - 90;
+        const endDeg = startDeg + sliceDeg;
+        const startRad = (startDeg * Math.PI) / 180;
+        const endRad = (endDeg * Math.PI) / 180;
+
+        const x1 = cx + r * Math.cos(startRad);
+        const y1 = cy + r * Math.sin(startRad);
+        const x2 = cx + r * Math.cos(endRad);
+        const y2 = cy + r * Math.sin(endRad);
+
+        const midDeg = startDeg + sliceDeg / 2;
+        const midRad = (midDeg * Math.PI) / 180;
+        const textR = 104;
+        const tx = cx + textR * Math.cos(midRad);
+        const ty = cy + textR * Math.sin(midRad);
+        const rotateText = midDeg + 90;
+
+        const { male, female } = getTeamGenderCounts(team.id);
+        const total = Math.max(getRealMemberCount(team), male + female);
+        const statusText = (male + female) > 0
+          ? `${male}👨 ${female}👩`
+          : `${total} TV`;
+        const label = team.name.length > 10 ? team.name.slice(0, 9) + '…' : team.name;
+
+        return `
+          <g>
+            <path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+                  fill="${WHEEL_COLORS[i % WHEEL_COLORS.length]}" stroke="#ffffff" stroke-width="2.5"></path>
+            <g transform="translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) rotate(${rotateText.toFixed(2)})">
+              <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">${escapeHtml(label)}</text>
+              <text x="0" y="13" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="11" font-weight="600">${statusText}</text>
+            </g>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = slicesHtml;
+    }
+
+    function getCandidateTeamsForMember(member) {
+      const balanceToggle = document.getElementById('wheel-balance-toggle');
+      const shouldBalance = balanceToggle ? balanceToggle.checked : true;
+
+      if (!shouldBalance) {
+        return state.teams.map((_, idx) => idx);
+      }
+
+      const isFemale = member.gender === 'F';
+      const genderCounts = state.teams.map(t => {
+        const counts = getTeamGenderCounts(t.id);
+        return isFemale ? counts.female : counts.male;
+      });
+      const minGenderCount = Math.min(...genderCounts);
+      return state.teams
+        .map((_, idx) => idx)
+        .filter(idx => genderCounts[idx] === minGenderCount);
+    }
+
+    function assignMemberToTeamFromDraw(member, teamId) {
+      const team = state.teams[teamId];
+      if (team.members.length > 0 && team.members.every(isDefaultPlaceholderMember)) {
+        team.members = [];
+      }
+      if (!team.members.includes(member.name)) {
+        team.members.push(member.name);
+      }
+      member.assignedTeamId = teamId;
+      member.selected = false;
+      return team;
+    }
+
+    function tryAutoAssignLastSelected() {
+      const balanceToggle = document.getElementById('wheel-balance-toggle');
+      const shouldBalance = balanceToggle ? balanceToggle.checked : true;
+      if (!shouldBalance) return null;
+
+      const remaining = state.memberPool.filter(m => m.selected);
+      if (remaining.length !== 1) return null;
+
+      const lastMember = remaining[0];
+      const candidates = getCandidateTeamsForMember(lastMember);
+      if (candidates.length !== 1) return null;
+
+      const team = assignMemberToTeamFromDraw(lastMember, candidates[0]);
+      return { member: lastMember, team };
+    }
+
+    function spinDrawWheel() {
+      if (wheelSpinning) return;
+
+      const selectedList = state.memberPool.filter(m => m.selected);
+      if (selectedList.length === 0) {
+        alert('Vui lòng chọn ít nhất 1 thành viên trong danh sách bên trái trước khi quay!');
+        return;
+      }
+
+      const member = selectedList[0];
+      const candidates = getCandidateTeamsForMember(member);
+      const resBanner = document.getElementById('wheel-result-banner');
+
+      // Nếu chỉ còn 1 đội phù hợp (người cuối cùng), tự xếp luôn khỏi quay
+      if (candidates.length === 1) {
+        const team = assignMemberToTeamFromDraw(member, candidates[0]);
+        if (resBanner) {
+          resBanner.classList.remove('hidden');
+          resBanner.innerHTML = `⚡ Người cuối cùng <strong>${escapeHtml(member.name)}</strong> được tự động xếp vào <strong>${escapeHtml(team.name)}</strong> (khỏi cần quay)!`;
+        }
+        saveState();
+        renderMemberPool();
+        renderDrawWheel();
+        renderTeams();
+        renderMatchesAndResults();
+        return;
+      }
+
+      const targetTeamId = candidates[Math.floor(Math.random() * candidates.length)];
+
+      wheelSpinning = true;
+      const rotator = document.getElementById('wheel-rotator');
+      const spinBtn = document.getElementById('wheel-spin-btn');
+      if (rotator) rotator.classList.add('disabled');
+      if (spinBtn) spinBtn.disabled = true;
+      if (resBanner) resBanner.classList.add('hidden');
+
+      // Slice i center is at (i * 60 + 30) degrees clockwise from 12 o'clock
+      const sliceCenter = targetTeamId * 60 + 30;
+      const jitter = (Math.random() - 0.5) * 32; // stay safely within +/-30 deg slice
+      const desiredMod = (360 - sliceCenter + jitter + 360) % 360;
+      const currentMod = ((currentWheelDeg % 360) + 360) % 360;
+      const delta = (desiredMod - currentMod + 360) % 360;
+
+      currentWheelDeg += 5 * 360 + delta;
+      if (rotator) {
+        rotator.style.transform = `rotate(${currentWheelDeg}deg)`;
+      }
+
+      setTimeout(() => {
+        const team = assignMemberToTeamFromDraw(member, targetTeamId);
+        const autoLast = tryAutoAssignLastSelected();
+
+        wheelSpinning = false;
+        if (rotator) rotator.classList.remove('disabled');
+        if (spinBtn) spinBtn.disabled = false;
+
+        if (resBanner) {
+          resBanner.classList.remove('hidden');
+          if (autoLast) {
+            resBanner.innerHTML = `🎉 <strong>${escapeHtml(member.name)}</strong> vào <strong>${escapeHtml(team.name)}</strong> • ⚡ Người cuối <strong>${escapeHtml(autoLast.member.name)}</strong> tự động vào <strong>${escapeHtml(autoLast.team.name)}</strong>!`;
+          } else {
+            resBanner.innerHTML = `🎉 <strong>${escapeHtml(member.name)}</strong> đã vào <strong>${escapeHtml(team.name)}</strong>!`;
+          }
+        }
+
+        saveState();
+        renderMemberPool();
+        renderDrawWheel();
+        renderTeams();
+        renderMatchesAndResults();
+      }, 3450);
     }
 
     // Render Teams
@@ -1956,6 +2672,8 @@
         diagGrp.classList.toggle('active', !isRR);
       }
 
+      renderMemberPool();
+      renderDrawWheel();
       renderTeams();
       renderMatchesAndResults();
       if (isDiagramOpen) renderDiagramView();

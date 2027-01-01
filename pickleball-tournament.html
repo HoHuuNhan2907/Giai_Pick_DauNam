@@ -1260,6 +1260,21 @@
       cursor: pointer;
     }
 
+    .pool-default-add {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .pool-default-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
     .pool-remove {
       background: none;
       border: none;
@@ -1491,6 +1506,10 @@
             <button class="btn btn-primary btn-sm" onclick="addPoolMembers()">+ Thêm</button>
           </div>
 
+          <label class="pool-default-add">
+            <input type="checkbox" id="pool-default-check">
+            Đặt làm mặc định (giữ lại khi bấm «Đặt lại mặc định»)
+          </label>
           <div class="pool-toolbar">
             <span id="pool-selected-count">Đã chọn 0 / 0 thành viên</span>
             <div class="pool-toolbar-actions">
@@ -1644,7 +1663,8 @@
           final: { a: '', b: '' },
           third: { a: '', b: '' }
         },
-        memberPool: []    // { id, name, selected, assignedTeamId }
+        memberPool: [],   // { id, name, selected, assignedTeamId }
+        defaultMembers: [] // { id, name, gender } - khôi phục khi đặt lại mặc định
       };
     }
 
@@ -1659,6 +1679,7 @@
         const merged = { ...createDefaultState(), ...parsed };
         if (!Array.isArray(merged.memberPool)) merged.memberPool = [];
         merged.memberPool = merged.memberPool.map(m => ({ ...m, gender: m.gender === 'F' ? 'F' : 'M' }));
+        if (!Array.isArray(merged.defaultMembers)) merged.defaultMembers = [];
         return merged;
       } catch {
         return createDefaultState();
@@ -1891,9 +1912,12 @@
       const names = raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
       if (names.length === 0) return;
 
+      const defaultCheck = document.getElementById('pool-default-check');
       names.forEach(name => {
+        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        if (defaultCheck && defaultCheck.checked) state.defaultMembers.push({ id, name, gender });
         state.memberPool.push({
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          id,
           name,
           gender,
           selected: true,
@@ -1940,6 +1964,21 @@
       const item = state.memberPool.find(m => m.id === memberId);
       if (!item) return;
       item.gender = item.gender === 'F' ? 'M' : 'F';
+      const def = state.defaultMembers.find(d => d.id === memberId);
+      if (def) def.gender = item.gender;
+      saveState();
+      renderMemberPool();
+    }
+
+    function togglePoolDefault(memberId) {
+      if (wheelSpinning) return;
+      const item = state.memberPool.find(m => m.id === memberId);
+      if (!item) return;
+      if (state.defaultMembers.some(d => d.id === memberId)) {
+        state.defaultMembers = state.defaultMembers.filter(d => d.id !== memberId);
+      } else {
+        state.defaultMembers.push({ id: item.id, name: item.name, gender: item.gender });
+      }
       saveState();
       renderMemberPool();
     }
@@ -1957,6 +1996,7 @@
       if (event) event.stopPropagation();
       if (wheelSpinning) return;
       state.memberPool = state.memberPool.filter(m => m.id !== memberId);
+      state.defaultMembers = state.defaultMembers.filter(d => d.id !== memberId);
       saveState();
       renderMemberPool();
     }
@@ -2028,6 +2068,10 @@
               <span class="pool-check">${m.selected ? '✓' : ''}</span>
               <span>${escapeHtml(m.name)}</span>
               <button class="pool-gender-btn ${genderClass}" title="Bấm để đổi Nam/Nữ" onclick="togglePoolMemberGender('${m.id}', event)">${genderLabel}</button>
+              <label class="pool-default-btn" title="Giữ lại khi đặt lại mặc định" onclick="event.stopPropagation()">
+                <input type="checkbox" ${state.defaultMembers.some(d => d.id === m.id) ? 'checked' : ''} onchange="togglePoolDefault('${m.id}')">
+                Mặc định
+              </label>
               ${teamTag}
               <button class="pool-remove" title="Xóa khỏi danh sách" onclick="removePoolMember('${m.id}', event)">×</button>
             </div>
@@ -2935,8 +2979,11 @@
     }
 
     function resetAll() {
-      if (!confirm('Đặt lại toàn bộ tên đội, thành viên và điểm số về mặc định?')) return;
+      if (!confirm('Đặt lại toàn bộ tên đội, thành viên và điểm số về mặc định? (Thành viên đã tick «Mặc định» sẽ được giữ lại)')) return;
+      const defaults = state.defaultMembers;
       state = createDefaultState();
+      state.defaultMembers = defaults;
+      state.memberPool = defaults.map(d => ({ ...d, selected: true, assignedTeamId: null }));
       currentWheelDeg = 0;
       const rotator = document.getElementById('wheel-rotator');
       if (rotator) rotator.style.transform = 'rotate(0deg)';

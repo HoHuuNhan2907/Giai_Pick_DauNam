@@ -1977,6 +1977,11 @@
       if (state.memberPool.length === 0) return;
       if (!confirm('Xóa toàn bộ danh sách thành viên chờ bốc thăm?')) return;
       state.memberPool = [];
+      const resBanner = document.getElementById('wheel-result-banner');
+      if (resBanner) {
+        resBanner.classList.add('hidden');
+        resBanner.innerHTML = '';
+      }
       saveState();
       renderMemberPool();
     }
@@ -2932,6 +2937,14 @@
     function resetAll() {
       if (!confirm('Đặt lại toàn bộ tên đội, thành viên và điểm số về mặc định?')) return;
       state = createDefaultState();
+      currentWheelDeg = 0;
+      const rotator = document.getElementById('wheel-rotator');
+      if (rotator) rotator.style.transform = 'rotate(0deg)';
+      const resBanner = document.getElementById('wheel-result-banner');
+      if (resBanner) {
+        resBanner.classList.add('hidden');
+        resBanner.innerHTML = '';
+      }
       setPendingScoreChanges(false);
       saveState();
       renderAll();

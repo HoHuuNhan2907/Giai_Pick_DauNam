@@ -1858,10 +1858,22 @@
     }
 
     function commitScoreUpdates() {
+      const scores = state.mode === 'roundrobin'
+        ? Object.values(state.rrScores)
+        : [...Object.values(state.groupScores), ...Object.values(state.koScores)];
+      const half = scores.filter(x => (x.a === '') !== (x.b === ''));
+      if (half.length && confirm(`Có ${half.length} trận mới nhập điểm 1 đội. Tính ô còn trống là 0 điểm?`)) {
+        half.forEach(x => {
+          if (x.a === '') x.a = '0';
+          if (x.b === '') x.b = '0';
+        });
+      }
       setPendingScoreChanges(false);
       saveState();
       renderAll();
       showUpdateToast();
+      const target = document.getElementById(state.mode === 'roundrobin' ? 'rr-standings-body' : 'view-groups');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: state.mode === 'roundrobin' ? 'center' : 'start' });
     }
 
     // Round-Robin Score Handler (save only; re-render on button click to avoid mobile focus loss)
@@ -2402,10 +2414,10 @@
                     </div>
                     <div class="score-pair">
                       <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}"
-                        placeholder="0" oninput="updateRRScore('${m.key}', 'a', this.value)" />
+                        placeholder="–" oninput="updateRRScore('${m.key}', 'a', this.value)" />
                       <span class="score-sep">:</span>
                       <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}"
-                        placeholder="0" oninput="updateRRScore('${m.key}', 'b', this.value)" />
+                        placeholder="–" oninput="updateRRScore('${m.key}', 'b', this.value)" />
                     </div>
                     <div class="match-team right ${bClass}">
                       <span class="match-team-name" title="${escapeHtml(tB.name)}">${escapeHtml(tB.name)}</span>
@@ -2553,10 +2565,10 @@
                         </div>
                         <div class="score-pair">
                           <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}"
-                            placeholder="0" oninput="updateGroupScore('${m.key}', 'a', this.value)" />
+                            placeholder="–" oninput="updateGroupScore('${m.key}', 'a', this.value)" />
                           <span class="score-sep">:</span>
                           <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}"
-                            placeholder="0" oninput="updateGroupScore('${m.key}', 'b', this.value)" />
+                            placeholder="–" oninput="updateGroupScore('${m.key}', 'b', this.value)" />
                         </div>
                         <div class="match-team right ${bClass}">
                           <span class="match-team-name">${escapeHtml(tB.name)}</span>
@@ -2587,7 +2599,7 @@
               <div class="ko-team-name">${tA ? escapeHtml(tA.name) : `<span style="color:var(--text-muted)">${placeholderA}</span>`}</div>
               <div class="ko-team-members">${tA ? escapeHtml(getTeamMembersText(tA)) : 'Chờ kết quả vòng trước'}</div>
             </div>
-            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawA)}" placeholder="0"
+            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawA)}" placeholder="–"
               ${disabled} oninput="updateKOScore('${match.key}', 'a', this.value)" />
           </div>
           <div class="ko-team-row ${match.winner !== null && match.winner === match.bId ? 'winner' : ''}">
@@ -2595,7 +2607,7 @@
               <div class="ko-team-name">${tB ? escapeHtml(tB.name) : `<span style="color:var(--text-muted)">${placeholderB}</span>`}</div>
               <div class="ko-team-members">${tB ? escapeHtml(getTeamMembersText(tB)) : 'Chờ kết quả vòng trước'}</div>
             </div>
-            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawB)}" placeholder="0"
+            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawB)}" placeholder="–"
               ${disabled} oninput="updateKOScore('${match.key}', 'b', this.value)" />
           </div>
         </div>

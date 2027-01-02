@@ -1593,6 +1593,7 @@
         <div class="score-actions-bar no-print">
           <span class="note-text">Nhập đầy đủ tỉ số các trận rồi bấm nút để cập nhật bảng xếp hạng.</span>
           <button class="btn btn-primary" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+          <button class="btn" onclick="resetScores()">↺ Reset kết quả</button>
         </div>
       </div>
     </section>
@@ -1609,6 +1610,7 @@
         <div class="score-actions-bar no-print">
           <span class="note-text">Nhập xong tỉ số vòng bảng rồi bấm cập nhật để xếp cặp Bán Kết.</span>
           <button class="btn btn-primary" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+          <button class="btn" onclick="resetScores()">↺ Reset kết quả</button>
         </div>
       </div>
 
@@ -1621,6 +1623,7 @@
         <div class="score-actions-bar no-print">
           <span class="note-text">Nhập xong tỉ số Bán Kết / Chung Kết rồi bấm cập nhật kết quả.</span>
           <button class="btn btn-primary" onclick="commitScoreUpdates()">✅ Cập nhật kết quả</button>
+          <button class="btn" onclick="resetScores()">↺ Reset kết quả</button>
         </div>
       </div>
     </section>
@@ -2413,10 +2416,10 @@
                       <span class="match-team-members">${escapeHtml(getTeamMembersText(tA))}</span>
                     </div>
                     <div class="score-pair">
-                      <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}"
+                      <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}" onfocus="this.select()"
                         placeholder="–" oninput="updateRRScore('${m.key}', 'a', this.value)" />
                       <span class="score-sep">:</span>
-                      <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}"
+                      <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}" onfocus="this.select()"
                         placeholder="–" oninput="updateRRScore('${m.key}', 'b', this.value)" />
                     </div>
                     <div class="match-team right ${bClass}">
@@ -2564,10 +2567,10 @@
                           <span class="match-team-members">${escapeHtml(getTeamMembersText(tA))}</span>
                         </div>
                         <div class="score-pair">
-                          <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}"
+                          <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawA)}" onfocus="this.select()"
                             placeholder="–" oninput="updateGroupScore('${m.key}', 'a', this.value)" />
                           <span class="score-sep">:</span>
-                          <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}"
+                          <input type="number" min="0" class="score-input" value="${escapeHtml(m.rawB)}" onfocus="this.select()"
                             placeholder="–" oninput="updateGroupScore('${m.key}', 'b', this.value)" />
                         </div>
                         <div class="match-team right ${bClass}">
@@ -2599,7 +2602,7 @@
               <div class="ko-team-name">${tA ? escapeHtml(tA.name) : `<span style="color:var(--text-muted)">${placeholderA}</span>`}</div>
               <div class="ko-team-members">${tA ? escapeHtml(getTeamMembersText(tA)) : 'Chờ kết quả vòng trước'}</div>
             </div>
-            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawA)}" placeholder="–"
+            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawA)}" onfocus="this.select()" placeholder="–"
               ${disabled} oninput="updateKOScore('${match.key}', 'a', this.value)" />
           </div>
           <div class="ko-team-row ${match.winner !== null && match.winner === match.bId ? 'winner' : ''}">
@@ -2607,7 +2610,7 @@
               <div class="ko-team-name">${tB ? escapeHtml(tB.name) : `<span style="color:var(--text-muted)">${placeholderB}</span>`}</div>
               <div class="ko-team-members">${tB ? escapeHtml(getTeamMembersText(tB)) : 'Chờ kết quả vòng trước'}</div>
             </div>
-            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawB)}" placeholder="–"
+            <input type="number" min="0" class="score-input" value="${escapeHtml(match.rawB)}" onfocus="this.select()" placeholder="–"
               ${disabled} oninput="updateKOScore('${match.key}', 'b', this.value)" />
           </div>
         </div>
@@ -2976,7 +2979,7 @@
     }
 
     function resetScores() {
-      if (!confirm('Bạn có chắc muốn xóa toàn bộ điểm số hiện tại không?')) return;
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ kết quả (ô điểm về «–») không? (Tên đội và thành viên giữ nguyên)')) return;
       state.rrScores = {};
       state.groupScores = {};
       state.koScores = {
